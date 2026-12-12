@@ -1,0 +1,115 @@
+# AI Engineering Setup
+
+This repository is the authoritative source for the L1 Personal Harness.
+Claude Code and Codex are the initial providers. The architecture allows others. The goal is to carry engineering practices across tools
+and projects while letting each tool handle execution through its native features.
+
+**Current status** — Design only. The [decision log](docs/decisions.md) records
+accepted choices and proposals that still need evidence. This repository does
+not install tools, configure agents, or enforce permissions.
+
+## Scope
+
+The intended workflow covers Python, C/C++, Java, machine learning, and other
+projects. It also supports learning, research, mathematics, and documentation.
+For example, a code change may require a passing test, while a mathematical
+explanation may require checking a derivation against a known case.
+
+The reported environment includes Windows 11, Ubuntu on WSL2, Claude Code and
+Codex CLI in Ubuntu, and Codex Desktop on Windows with mobile access. Git,
+VS Code, Warp, and uv are available. This inventory is context, not a list of
+requirements for every project.
+
+Building an agent framework, synchronizing provider settings, and wholesale
+migration of existing provider configurations are outside v0.1. Selective
+adaptation of the `tutor` and `record-decision` skills remains in scope.
+
+## Design principles
+
+- **KISS and YAGNI** — Start with the smallest workflow that addresses a real task.
+- **Single source of truth** — Give each rule one authoritative home and reference it elsewhere.
+- **Provider independence** — Express shared expectations in terms of outcomes that either tool can demonstrate.
+- **Native capabilities first** — Try built-in features before adding custom tooling.
+- **Progressive disclosure** — Keep common guidance short and load specialized material when relevant.
+- **Least privilege** — Limit access to the files and actions needed for the task.
+- **Human control** — Obtain explicit authorization for consequential actions such as publishing or replacing configuration.
+- **Reproducibility** — Record the inputs, environment, and steps needed to repeat a check.
+- **Evidence-based validation** — Report observed results and identify checks that were skipped.
+- **Incremental improvement** — Change one practice at a time and compare the outcome with the baseline.
+
+## Conceptual architecture
+
+A harness is the set of instructions, constraints, and checks surrounding a task.
+The levels describe where information belongs. They do not define how a provider
+loads instructions or resolves conflicts.
+
+| Level | Responsibility | Example |
+| --- | --- | --- |
+| L0 Infrastructure | Host, runtime, storage, installed tools, and access boundaries | Ubuntu on WSL2 and its resource settings |
+| L1 Personal Harness | Reusable preferences and working practices | Report what was checked and what remains uncertain |
+| L2 Project Harness | Project conventions, domain context, and validation procedures | The project's documented test command |
+| L3 Task Context | Current objective, inputs, permitted changes, and acceptance criteria | Fix one failing test without changing the public API |
+
+### Logical precedence
+
+L2 project conventions may specialize general L1 preferences. L3 instructions
+may further specialize behavior within the authorized task scope. A standalone
+question can omit L2. For example, L1 may ask for validation evidence, L2 may
+name the test command, and L3 may limit the run to one test.
+
+No instruction can grant permissions or override security boundaries. If scope
+is unclear, pause the affected action and clarify it with the user. This policy
+describes intended behavior. Each provider's native loading order and conflict
+resolution require separate verification.
+
+### Source and enforcement
+
+This repository owns L1 guidance (D005). The proposed location for shared
+instructions is `instructions/AGENTS.md`. The file does not yet exist, and the
+deployment mechanism remains open (D009). Provider configuration is a consumer
+of the guidance, never a second authority.
+
+Declarative instructions cannot enforce access restrictions. D010 proposes
+using each provider's native permissions, sandbox, and approval controls.
+Treat a restriction as unverified until observed in the relevant environment.
+Preserve existing protections throughout integration.
+
+## Minimum Viable Harness v0.1
+
+The accepted target (D007) is a versioned, reproducible installation in Ubuntu
+on WSL2. Completion requires all of the following.
+
+- One canonical instruction source used by Codex CLI and Claude Code.
+- Working `tutor` and `record-decision` skills in both tools.
+- Native security controls with evidence of their behavior in each tool.
+- Installation steps that another clean WSL setup can reproduce.
+- Versioned harness content free of credentials and private data.
+
+Windows Desktop and mobile integration are later work. Shared configuration,
+filesystem access, and session continuity with the WSL CLI are all unverified.
+
+## Roadmap
+
+The following checks are planned. Phases 1–3 define the v0.1 release criteria.
+
+| Phase | Deliverable | Acceptance criteria |
+| --- | --- | --- |
+| 1. WSL integration | A canonical source and a documented native delivery method for each CLI (D009) | After one source edit and the documented deployment steps, fresh sessions in both CLIs reflect the change without manual prompt insertion. A project-specific convention works within its scope. |
+| 2. Skills and safeguards | Both skills and a record of native control checks (D010) | In each CLI, `tutor` explains a sample problem and `record-decision` drafts an ADR from supplied facts. An allowed action succeeds, a prohibited write is blocked, and declining approval leaves the target unchanged. Existing protections remain intact. |
+| 3. WSL release | Versioned v0.1 contents and installation and recovery instructions | Review the versioned files for credentials and private data. Repeat installation from the same revision in a clean WSL environment, rerun phases 1–2, and verify recovery without losing prior settings. |
+| 4. Agent behavior | A short assessment of manual task briefs (D008) | Record whether the brief helped on one engineering task and one standalone question in both CLIs. Decide whether to keep, revise, or drop it. |
+| 5. Windows Desktop | A separate Codex Desktop integration assessment | Document the observed configuration source, accessible test files, session continuity with WSL, and approval behavior. Mark unsupported or unverified capabilities explicitly. |
+| 6. Mobile | A separate mobile access assessment | Trace a harmless task to its execution environment. Check configuration, file visibility, session continuity, and approval boundaries independently before relying on mobile access. |
+
+## Future capabilities
+
+These possibilities are outside v0.1. Their implementation order is open.
+
+- Reusable project harness templates and project initialization
+- Specialized skills, including machine learning
+- MCP and plugin integrations
+- Hooks, subagents, and automated validation
+- Git worktrees and parallel development
+- Collaboration between agents from different providers
+- Local and cloud execution
+- Harness evaluations and continuous improvement

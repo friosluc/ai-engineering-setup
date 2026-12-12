@@ -1,0 +1,209 @@
+# Decision log
+
+Dates identify the documentation review. Accepted decisions establish direction
+without claiming implementation. Proposed decisions await validation. Deferred
+work is outside v0.1. A Supersedes field applies only when replacing another ADR.
+
+## Accepted
+
+### D001 — Use Windows and WSL2 together
+
+**Date** 2026-12-11
+
+**Status** Accepted
+
+**Context** — Desktop and Linux command-line workflows are both in use.
+
+**Decision** — Keep Windows 11 and Ubuntu on WSL2 as complementary environments.
+Validate v0.1 in WSL first. Assess Windows Desktop and mobile separately later.
+
+**Alternatives considered** — Standardize on one environment or integrate all
+clients in the first release.
+
+**Consequences** — Identify the execution environment for each check. Do not
+assume Desktop or mobile shares configuration, filesystem access, or sessions
+with Codex CLI in WSL.
+
+### D002 — Keep Ubuntu storage on drive D
+
+**Date** 2026-12-11
+
+**Status** Accepted
+
+**Context** — The distribution's physical location is a host storage choice.
+
+**Decision** — Keep Ubuntu's backing storage on Windows drive `D:`.
+
+**Alternatives considered** — Move the distribution to another drive.
+
+**Consequences** — No relocation is planned. A Linux path alone cannot confirm
+the physical drive.
+
+**Validation** — Verify the backing location from Windows before any future
+storage change.
+
+### D003 — Preserve the current WSL2 memory configuration
+
+**Date** 2026-12-11
+
+**Status** Accepted
+
+**Context** — No workload evidence has been presented to justify tuning.
+
+**Decision** — Leave WSL2 RAM settings unchanged.
+
+**Alternatives considered** — Set a new memory limit during setup.
+
+**Consequences** — Assume no particular limit. Revisit if a reproducible
+workload shows memory pressure.
+
+### D004 — Keep the architecture open to other providers
+
+**Date** 2026-12-11
+
+**Status** Accepted
+
+**Context** — Personal practices should remain useful when switching tools.
+
+**Decision** — Support Claude Code and Codex as the initial providers. Neither
+requires the other. Additional providers may implement the same expectations.
+
+**Alternatives considered** — Standardize on one provider or restrict future
+support to the initial pair.
+
+**Consequences** — Describe shared behavior in terms of observable outcomes.
+Keep provider-specific loading and permission details separate.
+
+### D005 — Make this repository authoritative for L1
+
+**Date** 2026-12-11
+
+**Status** Accepted
+
+**Context** — Reusable guidance and live agent state have different lifecycles.
+
+**Decision** — Maintain the authoritative Personal Harness here, separate from
+agents' internal configuration directories. Exclude credentials and private
+data from version control. D009 covers the proposed file location and deployment.
+
+**Alternatives considered** — Maintain independent provider copies or use one
+provider's live configuration as the source.
+
+**Consequences** — Make shared changes here. Verify the actual working tree
+before deployment or migration.
+
+**Validation** — The agent initially reported additional directories. An
+independent listing in a normal Ubuntu terminal showed only `.git`,
+`README.md`, and `docs/`. The cause of the discrepancy remains unknown.
+There is no evidence of credential exposure.
+
+### D006 — Preserve previous configurations during evaluation
+
+**Date** 2026-12-11
+
+**Status** Accepted
+
+**Context** — A replacement may affect unrelated projects.
+
+**Decision** — Retain existing configurations until replacements are validated.
+
+**Alternatives considered** — Replace active settings in place during trials.
+
+**Consequences** — Evaluate candidates in isolation and obtain authorization
+before switching active settings.
+
+**Validation** — Document and test recovery of prior behavior before adoption.
+
+### D007 — Build the Minimum Viable Harness first
+
+**Date** 2026-12-11
+
+**Status** Accepted
+
+**Context** — The harness must support engineering and learning without
+requiring a new agent framework.
+
+**Decision** — Adopt the [v0.1 scope](../README.md#minimum-viable-harness-v01)
+as the first release target.
+
+**Alternatives considered** — Stop at a manual prompt or include all clients
+and project-specific templates in the initial release.
+
+**Consequences** — Native integration, skills, security, and reproducibility
+are release requirements. Manual brief evaluation can wait.
+
+**Validation** — Meet phases 1–3 of the [roadmap](../README.md#roadmap) in WSL.
+
+## Deferred
+
+### D008 — Evaluate manually supplied task briefs
+
+**Date** 2026-12-11
+
+**Status** Deferred
+
+**Context** — The usefulness of additional task context is a behavioral
+question independent of instruction delivery.
+
+**Decision** — Defer the trial until after v0.1. It places no condition on D009.
+
+**Alternatives considered** — Require a manual trial before native integration
+or adopt a mandatory brief immediately.
+
+**Consequences** — No required task template enters v0.1.
+
+**Validation** — In each CLI, try a bounded bug fix and a standalone derivation
+with a known check. Note whether specifying the objective, scope, acceptance
+criteria, and evidence helped. Record a recommendation without formal scoring.
+
+## Proposed
+
+### D009 — Investigate native delivery of shared instructions
+
+**Date** 2026-12-11
+
+**Status** Proposed
+
+**Context** — Independent copies can drift. A repository path alone does not
+establish that either CLI will load its contents.
+
+**Decision** — Evaluate `instructions/AGENTS.md` as the canonical L1 file and
+investigate native delivery in each WSL CLI during phase 1. The deployment
+mechanism remains undecided.
+
+**Alternatives considered** — Manual prompt insertion or separately maintained
+provider files.
+
+**Consequences** — Each CLI may need different setup steps. Keep the shared
+rules in one place and document any required deployment steps.
+
+**Validation** — Change one harmless reporting preference at the source,
+deploy it, and verify the change in fresh sessions without pasting the rule.
+Test a project specialization in one isolated project and confirm it does
+not affect a second project. Record actual native precedence separately
+from the [logical policy](../README.md#logical-precedence).
+
+### D010 — Verify native security controls
+
+**Date** 2026-12-11
+
+**Status** Proposed
+
+**Context** — Declarative instructions express intent. They cannot enforce
+permissions, sandbox boundaries, or approval requirements.
+
+**Decision** — Use each provider's native permission, sandbox, and approval
+controls. Never weaken existing controls to resolve integration problems.
+Treat each restriction as unverified until its behavior has been demonstrated.
+
+**Alternatives considered** — Rely on written rules alone or relax restrictions
+to make integration easier. Neither provides the required assurance.
+
+**Consequences** — Record evidence per tool and environment. If a required
+boundary cannot be demonstrated, leave the integration pending and investigate
+a compatible method.
+
+**Validation** — Use disposable test files in an isolated environment. Verify
+an allowed operation, a sandbox denial, and an approval-gated operation with
+approval declined. Check the resulting file state and native control feedback.
+An agent's verbal refusal alone is insufficient evidence of enforcement.
