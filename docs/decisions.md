@@ -134,6 +134,35 @@ are release requirements. Manual brief evaluation can wait.
 
 **Validation** — Meet phases 1–3 of the [roadmap](../README.md#roadmap) in WSL.
 
+### D009 — Deploy shared L1 instructions as identical copies
+
+**Date** 2026-12-12
+
+**Status** Accepted
+
+**Context** — Both CLIs discovered a project's `AGENTS.md`. In an isolated
+configuration profile, Claude Code loaded global instructions from
+`CLAUDE.md` but did not discover a global `AGENTS.md`.
+
+**Decision** — Maintain [instructions/AGENTS.md](../instructions/AGENTS.md)
+as the canonical source. Manually copy it unchanged to `~/.codex/AGENTS.md`
+and `~/.claude/CLAUDE.md` in Ubuntu under WSL2.
+
+**Alternatives considered** — Manual prompt insertion or separately maintained
+provider files.
+
+**Consequences** — Copies can drift. Redeploy after each source change and
+compare all three SHA-256 digests. Previous Claude instructions and rules
+were backed up. Legacy rules remain temporarily disabled.
+
+**Validation** — In [phase 1 smoke tests](validation/l1-instructions.md),
+Codex loaded its global file and both CLIs followed personal preferences
+on a standalone question. Both honored French commit messages in a project
+while preserving Spanish explanations and English code. Fresh sessions
+recognized a temporary source change after deployment. All three hashes
+matched after initial deployment and again after restoration. Isolation
+in a second project remains unverified.
+
 ## Deferred
 
 ### D008 — Evaluate manually supplied task briefs
@@ -157,31 +186,6 @@ with a known check. Note whether specifying the objective, scope, acceptance
 criteria, and evidence helped. Record a recommendation without formal scoring.
 
 ## Proposed
-
-### D009 — Investigate native delivery of shared instructions
-
-**Date** 2026-12-11
-
-**Status** Proposed
-
-**Context** — Independent copies can drift. A repository path alone does not
-establish that either CLI will load its contents.
-
-**Decision** — Evaluate `instructions/AGENTS.md` as the canonical L1 file and
-investigate native delivery in each WSL CLI during phase 1. The deployment
-mechanism remains undecided.
-
-**Alternatives considered** — Manual prompt insertion or separately maintained
-provider files.
-
-**Consequences** — Each CLI may need different setup steps. Keep the shared
-rules in one place and document any required deployment steps.
-
-**Validation** — Change one harmless reporting preference at the source,
-deploy it, and verify the change in fresh sessions without pasting the rule.
-Test a project specialization in one isolated project and confirm it does
-not affect a second project. Record actual native precedence separately
-from the [logical policy](../README.md#logical-precedence).
 
 ### D010 — Verify native security controls
 

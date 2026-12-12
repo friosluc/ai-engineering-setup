@@ -4,9 +4,10 @@ This repository is the authoritative source for the L1 Personal Harness.
 Claude Code and Codex are the initial providers. The architecture allows others. The goal is to carry engineering practices across tools
 and projects while letting each tool handle execution through its native features.
 
-**Current status** — Design only. The [decision log](docs/decisions.md) records
-accepted choices and proposals that still need evidence. This repository does
-not install tools, configure agents, or enforce permissions.
+**Phase 1 complete.** Codex CLI and Claude Code passed the
+[shared instruction smoke tests](docs/validation/l1-instructions.md)
+in Ubuntu under WSL2. Skills, security checks, and reproducible installation
+and recovery remain open for v0.1. See the [decision log](docs/decisions.md).
 
 ## Scope
 
@@ -64,10 +65,10 @@ resolution require separate verification.
 
 ### Source and enforcement
 
-This repository owns L1 guidance (D005). The proposed location for shared
-instructions is `instructions/AGENTS.md`. The file does not yet exist, and the
-deployment mechanism remains open (D009). Provider configuration is a consumer
-of the guidance, never a second authority.
+[instructions/AGENTS.md](instructions/AGENTS.md) is the canonical L1 source
+(D005, D009). Deployment is manual. Copy it unchanged to
+`~/.codex/AGENTS.md` and `~/.claude/CLAUDE.md`, then verify all three
+SHA-256 digests. There is no automated installer.
 
 Declarative instructions cannot enforce access restrictions. D010 proposes
 using each provider's native permissions, sandbox, and approval controls.
@@ -90,11 +91,11 @@ filesystem access, and session continuity with the WSL CLI are all unverified.
 
 ## Roadmap
 
-The following checks are planned. Phases 1–3 define the v0.1 release criteria.
+Phases 1–3 define the v0.1 release criteria.
 
 | Phase | Deliverable | Acceptance criteria |
 | --- | --- | --- |
-| 1. WSL integration | A canonical source and a documented native delivery method for each CLI (D009) | After one source edit and the documented deployment steps, fresh sessions in both CLIs reflect the change without manual prompt insertion. A project-specific convention works within its scope. |
+| 1. WSL integration (complete) | A canonical source and a documented native delivery method for each CLI (D009) | After one source edit and the documented deployment steps, fresh sessions in both CLIs reflect the change without manual prompt insertion. A project-specific convention works within its scope. |
 | 2. Skills and safeguards | Both skills and a record of native control checks (D010) | In each CLI, `tutor` explains a sample problem and `record-decision` drafts an ADR from supplied facts. An allowed action succeeds, a prohibited write is blocked, and declining approval leaves the target unchanged. Existing protections remain intact. |
 | 3. WSL release | Versioned v0.1 contents and installation and recovery instructions | Review the versioned files for credentials and private data. Repeat installation from the same revision in a clean WSL environment, rerun phases 1–2, and verify recovery without losing prior settings. |
 | 4. Agent behavior | A short assessment of manual task briefs (D008) | Record whether the brief helped on one engineering task and one standalone question in both CLIs. Decide whether to keep, revise, or drop it. |
