@@ -1,7 +1,7 @@
 # AI Engineering Harness
 
 Use Codex or Claude Code in Ubuntu on WSL2 with shared engineering
-practices and a single set of instructions per project. The v0.2 candidate
+practices and a single set of instructions per project. Version 0.2
 adds a project template and documents native Desktop and mobile access.
 The v0.1 installer and tests are frozen.
 
@@ -21,11 +21,10 @@ cannot grant permissions. Verify controls in the environment doing the work.
 
 1. If L1 is missing, follow [installation and recovery](#installation-and-recovery).
 2. Open a trusted project in Ubuntu. Review existing instructions first.
-   When useful, adapt the [L2 template](templates/project/AGENTS.md) to
-   the repository's actual commands and boundaries.
-3. Start either CLI from the project root. Describe one outcome, review
-   the changes and check the evidence. See the [user guide](docs/user-guide.md)
-   for provider selection, project setup and device access.
+3. Start either CLI from the project root. Use the [new or existing project
+   prompt](docs/user-guide.md#3-inicia-o-adapta-el-proyecto-con-el-agente)
+   to adapt the [L2 template](templates/project/AGENTS.md) as needed.
+   Review the changes and validation results.
 
 ## Current capabilities
 
@@ -50,7 +49,8 @@ Configure [Codex CLI defaults](docs/user-guide.md#codex-en-ubuntu) separately.
   Legacy Claude files can suppress discovery. User-level
   [`allowUnsandboxedCommands: false` precedence](https://code.claude.com/docs/en/settings-reference#sandboxallowunsandboxedcommands)
   requires 2.1.285+. Review project settings before granting trust.
-- Mobile sandbox and approval enforcement were not independently proven.
+- Independent checks did not cover Desktop approvals or mobile sandbox
+  and approval enforcement.
   CLI resumption may encounter an active session lock.
 
 For this personal harness, cloud execution, custom orchestration,

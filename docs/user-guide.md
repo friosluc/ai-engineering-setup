@@ -1,6 +1,6 @@
 # Cómo empezar un proyecto con el harness
 
-**Guía rápida · AI Engineering Harness v0.2 · preparación · Ubuntu WSL2**
+**Guía rápida · AI Engineering Harness v0.2 · Ubuntu WSL2**
 
 Usa esta guía para cualquier proyecto de software, investigación o aprendizaje. Si aún no tienes L1, sigue la [instalación inicial](validation/installation-recovery.md#bootstrap-in-ubuntu-under-wsl2). Si ya usas v0.1, la plantilla y esta guía se pueden usar sin reinstalar L1. El instalador y sus pruebas siguen congelados.
 
@@ -38,30 +38,33 @@ claude
 
 Elige un modelo disponible en tu cuenta y mantén activos los controles nativos.
 
-### 3. Define el proyecto y aprueba el arranque
+### 3. Inicia o adapta el proyecto con el agente
 
-Puedes usar este ejemplo para un proyecto nuevo. En uno existente, parte de una tarea concreta y de las reglas vigentes. Adopta L2 cuando resuelva una necesidad del proyecto y tengas autorización.
+Copia una de estas peticiones desde la raíz del proyecto. Para uno nuevo, basta con completar el objetivo. El agente revisará el contexto y pedirá solo las decisiones que no pueda deducir.
 
-```text
-Quiero desarrollar [qué y para quién].
-El primer resultado útil debe ser [entregable].
-Restricciones: [lenguaje, requisitos, plazo, etc.].
-Inspecciona el repositorio y propón el enfoque más simple,
-el alcance inicial y cómo validarlo. Señala riesgos y dudas
-relevantes. No implementes todavía ni instales dependencias.
-```
-
-Revisa la propuesta; cuando estés de acuerdo, envía:
+**Proyecto nuevo**
 
 ```text
-Apruebo el plan. Crea o actualiza README.md, AGENTS.md y
-.gitignore según corresponda. En AGENTS.md incluye solo las
-reglas del proyecto y los comandos de validación conocidos.
-Implementa el primer entregable aprobado y valida el resultado.
-Pide autorización para instalar dependencias. No hagas commit ni push.
+Inicializa este proyecto para [objetivo y usuarios]. Aplica el L1 instalado.
+Inspecciona la carpeta y adapta ~/projects/ai-engineering-setup/templates/project/AGENTS.md
+como AGENTS.md raíz. Incluye solo reglas L2 útiles y comandos comprobados.
+Prepara un README breve, valida lo que puedas y resume qué quedó listo.
+Pregunta solo por decisiones imprescindibles. No instales paquetes ni hagas commit o push.
 ```
 
-El README describe el proyecto y cómo ejecutarlo. Usa el `AGENTS.md` de la raíz como única fuente de reglas L2. Antes de inicializarlo, revisa la [sección C.3](#c3-qué-va-en-cada-proyecto-y-cómo-se-protege), especialmente si ya existe un `CLAUDE.md`.
+**Proyecto existente**
+
+```text
+Aplica el L1 instalado y adapta L2 sin cambiar el funcionamiento del proyecto.
+Revisa Git, README, pruebas e instrucciones, incluidos AGENTS.md y CLAUDE.md.
+Usa ~/projects/ai-engineering-setup/templates/project/AGENTS.md como referencia.
+Crea o ajusta solo el AGENTS.md raíz con las reglas útiles para el trabajo actual.
+Conserva las instrucciones existentes y los cambios locales. Si hay conflictos,
+consulta solo lo imprescindible. Valida el resultado y señala cualquier bloqueo
+de carga o migración pendiente. No instales paquetes ni hagas commit o push.
+```
+
+Usa el `AGENTS.md` raíz como fuente única de L2. Amplíalo cuando el trabajo lo justifique. Si ya existe un `CLAUDE.md`, sigue la [revisión de compatibilidad](#c3-qué-va-en-cada-proyecto-y-cómo-se-protege) antes de retirarlo.
 
 ## B. Ciclo de trabajo (cada tarea)
 
@@ -208,7 +211,7 @@ Ahora sal del modo tutor e implementa la solución aprobada.
   ...                # Source, tests, dependencies as needed
 ```
 
-**Proyecto nuevo.** Desde la raíz del proyecto en Ubuntu WSL2, si aún no hay instrucciones locales, copia la [plantilla](../templates/project/AGENTS.md) una sola vez. Este comando evita sobrescribir un archivo existente.
+**Alternativa manual para un proyecto nuevo.** Si el agente ya creó el archivo, omite este paso. Desde la raíz del proyecto en Ubuntu WSL2, si aún no hay instrucciones locales, copia la [plantilla](../templates/project/AGENTS.md) una sola vez. Este comando evita sobrescribir un archivo existente.
 
 ```bash
 cp -n ~/projects/ai-engineering-setup/templates/project/AGENTS.md ./AGENTS.md
@@ -239,7 +242,7 @@ Desde una terminal de Ubuntu, trabaja en el checkout de confianza del harness. C
 
 ### C.5. Referencia del repositorio
 
-**Contenido previsto de v0.2.** Solo los destinos de C.1 se administran en HOME. La plantilla se adapta por proyecto.
+**Contenido de v0.2.** Solo los destinos de C.1 se administran en HOME. La plantilla se adapta por proyecto.
 
 | Archivo en el repositorio | Función |
 | --- | --- |
