@@ -123,7 +123,7 @@ before switching active settings.
 **Context** — The harness must support engineering and learning without
 requiring a new agent framework.
 
-**Decision** — Adopt the [v0.1 scope](../README.md#minimum-viable-harness-v01)
+**Decision** — Adopt the [v0.1 scope](https://github.com/friosluc/ai-engineering-setu/blob/v0.1/README.md#minimum-viable-harness-v01)
 as the first release target.
 
 **Alternatives considered** — Stop at a manual prompt or include all clients
@@ -132,7 +132,7 @@ and project-specific templates in the initial release.
 **Consequences** — Native integration, skills, security, and reproducibility
 are release requirements. Manual brief evaluation can wait.
 
-**Validation** — Meet phases 1–3 of the [roadmap](../README.md#roadmap) in WSL.
+**Validation** — Meet phases 1–3 of the [roadmap](https://github.com/friosluc/ai-engineering-setu/blob/v0.1/README.md#roadmap) in WSL.
 
 ### D009 — Deploy shared L1 instructions as identical copies
 
@@ -248,6 +248,83 @@ rollback guards and interrupted recovery on Python 3.13 and 3.14.
 `c411d3a6e68c3c415566e51105bbea6f420eee3c` on 2026-12-13 UTC.
 Recovery trials used disposable homes. The
 [remaining limitations](validation/clean-wsl.md#remaining-limitations) apply.
+
+### D012 — Freeze the v0.1 installer and regression suite
+
+**Date** 2026-12-12
+
+**Status** Accepted
+
+**Context** — D011 already provides deployment and local recovery.
+[Clean WSL validation](validation/clean-wsl.md) covers the existing workflow.
+
+**Decision** — Keep `harness.py` and `tests/test_harness.py` unchanged
+for v0.2. Use the existing suite to check the release.
+
+**Alternatives considered** — Refactor deployment or extend the installer
+to initialize projects.
+
+**Consequences** — L2 remains independent of installation. The existing
+`doctor` checks both providers even on a single-provider workstation.
+
+### D013 — Use one project AGENTS.md
+
+**Date** 2026-12-12
+
+**Status** Accepted
+
+**Context** — Both installed CLIs loaded L1 and a project rule together
+in [controlled discovery checks](validation/l2-project.md).
+
+**Decision** — Use one root `AGENTS.md` as the shared L2 source.
+Start from the [template](../templates/project/AGENTS.md) when helpful.
+D009 and D011 continue to govern personal instructions.
+
+**Alternatives considered** — Duplicate project rules or maintain a
+provider-specific compatibility file in every project.
+
+**Consequences** — No bridge is generated. Review legacy Claude rules
+and verify discovery before retiring any existing instructions.
+
+### D014 — Adopt L2 progressively
+
+**Date** 2026-12-12
+
+**Status** Accepted
+
+**Context** — Existing repositories have different conventions and owners.
+
+**Decision** — Apply D013 when real project work reveals useful guidance,
+with authorization for that repository. Preserve working conventions.
+
+**Alternatives considered** — Require a template in every repository at release.
+
+**Consequences** — No bulk edits or adoption quota. Validate the project's
+commands and instruction discovery when it adopts L2.
+
+### D015 — Add capabilities in response to actual needs
+
+**Date** 2026-12-12
+
+**Status** Accepted
+
+**Context** — [Device checks](validation/multi-device.md) demonstrate
+native access and identify limits on session continuity.
+
+**Decision** — This simplicity-first policy applies only to the personal
+harness. Prefer the simplest native workflow and require a concrete unmet
+need before adding infrastructure or a mandatory process to the harness.
+Each project sets its own requirements, which may call for greater
+complexity, stronger robustness or security guarantees, or more extensive
+validation.
+
+**Alternatives considered** — Treat every possible integration and
+additional workflow step as a release requirement.
+
+**Consequences** — Cloud execution, custom orchestration, synchronization
+between environments, further automation and mandatory task briefs are
+unplanned. D008 concerns an optional experiment and remains deferred.
+None of these items gates v0.2.
 
 ## Deferred
 
