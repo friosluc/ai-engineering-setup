@@ -84,7 +84,7 @@ Keep provider-specific loading and permission details separate.
 
 **Decision** — Maintain the authoritative Personal Harness here, separate from
 agents' internal configuration directories. Exclude credentials and private
-data from version control. D009 covers the proposed file location and deployment.
+data from version control. D009 defines the native paths. D011 automates deployment.
 
 **Alternatives considered** — Maintain independent provider copies or use one
 provider's live configuration as the source.
@@ -138,7 +138,9 @@ are release requirements. Manual brief evaluation can wait.
 
 **Date** 2026-12-12
 
-**Status** Accepted
+**Status** Accepted for the canonical source and native delivery paths.
+The manual deployment procedure is superseded by
+[D011](#d011--automate-deployment-with-local-recovery).
 
 **Context** — Both CLIs discovered a project's `AGENTS.md`. In an isolated
 configuration profile, Claude Code loaded global instructions from
@@ -197,6 +199,47 @@ reported seeing and declining both native prompts. Claude Code refuses to
 start without a working sandbox and ignores requests to run Bash outside it.
 Residual risks are listed in the
 [validation record](validation/native-security.md#residual-risks).
+
+### D011 — Automate deployment with local recovery
+
+**Date** 2026-12-12
+
+**Status** Accepted
+
+**Supersedes** — The manual deployment procedure in
+[D009](#d009--deploy-shared-l1-instructions-as-identical-copies).
+The repository remains authoritative. Both CLIs receive identical copies
+through the native paths established in D009.
+
+**Context** — D009's manual copies can drift. D005 and D006 require a
+canonical repository and recoverable changes. D010 limits the sandbox
+settings to deploy.
+
+**Decision** — Automate D009's identical copies with a Linux Python
+standard-library CLI. Keep the provider path map and Claude JSON merge
+in the installer, outside shared instructions and skills. Require an explicit
+target home. Track SHA-256 and modes in a private local journal. Save original
+bytes separately before atomic file replacement. Block conflicting edits
+and resume interrupted recovery from the journal.
+
+**Alternatives considered** — Manual deployment leaves recovery to the
+operator. Symlinks expose unreviewed working tree edits immediately. Replacing
+the entire Claude profile could overwrite unrelated controls and private state.
+
+**Consequences** — Multiple paths cannot switch atomically together. Close
+clients during changes. Private backups need protection and retention review.
+Full-file rollback stops on local edits. Removing or weakening D010 requires
+explicit authorization with `--allow-d010-downgrade` on a manual rollback,
+including recovery of a pending operation. The preview warns before changes.
+When the operation changed Claude settings, `--keep-settings` preserves the
+complete current D010-compliant file and consumes the corresponding history
+entry on successful rollback. Automatic recovery within a failing deployment
+may restore a weaker pre-transaction state and emits a warning.
+
+**Validation** — Independent follow-up review approved the architecture.
+[Disposable home results](validation/installation-recovery.md) cover deployment,
+rollback guards and interrupted recovery on Python 3.13 and 3.14. Release
+v0.1 remains pending clean WSL validation.
 
 ## Deferred
 

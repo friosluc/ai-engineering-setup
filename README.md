@@ -10,7 +10,10 @@ in Ubuntu under WSL2. Both skills passed functional tests
 ([tutor](docs/validation/tutor.md), [record-decision](docs/validation/record-decision.md)).
 [Native security checks](docs/validation/native-security.md) confirmed sandbox
 enforcement and human-declined approvals in both CLIs, with documented
-residual risks. Reproducible installation and recovery remain open for v0.1.
+residual risks. Phase 3 automation is accepted. The final 29 tests passed on
+both Python 3.13.18 and 3.14.4 in temporary Linux homes.
+**Release v0.1 remains pending clean WSL validation** and a repeat of the
+native checks.
 See the [decision log](docs/decisions.md).
 
 ## Scope
@@ -25,7 +28,7 @@ Codex CLI in Ubuntu, and Codex Desktop on Windows with mobile access. Git,
 VS Code, Warp, and uv are available. This inventory is context, not a list of
 requirements for every project.
 
-Building an agent framework, synchronizing provider settings, and wholesale
+Building an agent framework, synchronizing arbitrary provider settings, and wholesale
 migration of existing provider configurations are outside v0.1. Selective
 adaptation of the `tutor` and `record-decision` skills remains in scope.
 
@@ -70,14 +73,42 @@ resolution require separate verification.
 ### Source and enforcement
 
 [instructions/AGENTS.md](instructions/AGENTS.md) is the canonical L1 source
-(D005, D009). Deployment is manual. Copy it unchanged to
-`~/.codex/AGENTS.md` and `~/.claude/CLAUDE.md`, then verify all three
-SHA-256 digests. There is no automated installer.
+(D005, D009). [harness.py](harness.py) copies it unchanged to
+`~/.codex/AGENTS.md` and `~/.claude/CLAUDE.md`, verifies SHA-256 digests,
+installs both shared skills and merges only the three D010 sandbox keys.
 
 Declarative instructions cannot enforce access restrictions. D010 requires
 using each provider's native permissions, sandbox, and approval controls.
 Treat a restriction as unverified until observed in the relevant environment.
 Preserve existing protections throughout integration.
+
+## Installation and recovery
+
+Use a trusted checkout in Linux and the Python standard library.
+Python 3.13 is the minimum validated version.
+Try an empty target first. The initial doctor check reports missing files
+and exits 1 even when all executables are present.
+
+```bash
+trial=$(mktemp -d)
+python3 harness.py doctor --home "$trial"
+python3 harness.py install --home "$trial" --dry-run
+python3 harness.py install --home "$trial"
+python3 harness.py status --home "$trial"
+python3 harness.py update --home "$trial"
+python3 harness.py rollback --home "$trial" --dry-run
+python3 harness.py rollback --home "$trial" --keep-settings
+```
+
+Read the [bootstrap, managed boundaries and recovery procedure](docs/validation/installation-recovery.md)
+before targeting a real home. The trial keeps the complete Claude settings
+file and rolls back the other files. Full rollback refuses to weaken D010
+unless explicitly authorized with `--allow-d010-downgrade`. Review the
+dry-run warning first. Neither option forces replacement of local edits.
+[Accepted D011](docs/decisions.md#d011--automate-deployment-with-local-recovery)
+replaces D009’s manual copy procedure and retains its canonical source and
+native paths. If installation stopped before writing Claude settings, preview
+and use ordinary rollback as described in the recovery guide.
 
 ## Minimum Viable Harness v0.1
 
@@ -101,7 +132,7 @@ Phases 1–3 define the v0.1 release criteria.
 | --- | --- | --- |
 | 1. WSL integration (complete) | A canonical source and a documented native delivery method for each CLI (D009) | After one source edit and the documented deployment steps, fresh sessions in both CLIs reflect the change without manual prompt insertion. A project-specific convention works within its scope. |
 | 2. Skills and safeguards (complete) | Both skills and a record of native control checks (D010) | In each CLI, `tutor` explains a sample problem and `record-decision` drafts an ADR from supplied facts. An allowed action succeeds, a prohibited write is blocked, and declining approval leaves the target unchanged. Existing protections remain intact. |
-| 3. WSL release | Versioned v0.1 contents and installation and recovery instructions | Review the versioned files for credentials and private data. Repeat installation from the same revision in a clean WSL environment, rerun phases 1–2, and verify recovery without losing prior settings. |
+| 3. WSL release (clean validation pending) | Versioned v0.1 contents and installation and recovery instructions | Review the versioned files for credentials and private data. Repeat installation from the same revision in a clean WSL environment, rerun phases 1–2, and verify recovery without losing prior settings. |
 | 4. Agent behavior | A short assessment of manual task briefs (D008) | Record whether the brief helped on one engineering task and one standalone question in both CLIs. Decide whether to keep, revise, or drop it. |
 | 5. Windows Desktop | A separate Codex Desktop integration assessment | Document the observed configuration source, accessible test files, session continuity with WSL, and approval behavior. Mark unsupported or unverified capabilities explicitly. |
 | 6. Mobile | A separate mobile access assessment | Trace a harmless task to its execution environment. Check configuration, file visibility, session continuity, and approval boundaries independently before relying on mobile access. |
