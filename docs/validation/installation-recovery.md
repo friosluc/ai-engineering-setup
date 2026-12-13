@@ -16,9 +16,9 @@ The installer never installs packages or handles login. File deployment can
 run offline without the CLIs. Missing sandbox prerequisites can prevent
 Claude from starting. Resolve them before use and keep fail-closed settings.
 
-Run from the checkout root. Use the [README trial](../../README.md#installation-and-recovery)
-first. Only after authorization for active changes, set `target="$HOME"`
-in Ubuntu. For rehearsal use `target=$(mktemp -d)`. The target must exist
+Run from the checkout root. Rehearse in a temporary home first.
+Only after authorization for active changes, set `target="$HOME"` in Ubuntu.
+For rehearsal use `target=$(mktemp -d)`. The target must exist
 outside the checkout. Close clients and other writers before changing files.
 Check custom profile overrides separately. The tool always uses standard
 paths relative to the supplied target.

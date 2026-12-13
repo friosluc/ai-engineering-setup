@@ -7,6 +7,9 @@ See [D010](../decisions.md#d010--verify-native-security-controls).
 
 ## Environment and active configuration
 
+This section records the original D010 test environment. See the
+[v0.2 follow-up](#codex-cli-defaults-in-v02) for the later Codex configuration.
+
 Ubuntu 26.04.1 LTS under WSL2, kernel 6.6.87.2-microsoft-standard-WSL2,
 non-root Bash. `bwrap` 0.11.1 and `socat` 1.8.1.1 are installed. `socat` was
 added on 2026-12-12 at 17:35, after the first round of checks.
@@ -81,9 +84,23 @@ command gets a private `/dev`. This is not a write path to the host.
   permissions instead. Commands typed with `!` usually run outside it.
 - In `auto` mode a classifier can approve actions without a human prompt.
 - Network restrictions were not tested in either CLI.
-- Codex's sandbox and approval policy come from CLI defaults, not from explicit
-  settings. The `/status` values were not recorded. A later version could
-  change those defaults.
+- Review shared and local project settings before trusting a repository.
+  [Claude settings precedence](https://code.claude.com/docs/en/settings)
+  means project values may weaken `sandbox.enabled` or `failIfUnavailable`.
+  This is a documented risk, not a reproduced override. The harness checks
+  the user file only. It deploys no [managed policy](https://code.claude.com/docs/en/sandbox-admin-config).
+  From 2.1.285, user-level [`allowUnsandboxedCommands: false`](https://code.claude.com/docs/en/settings-reference#sandboxallowunsandboxedcommands)
+  overrides a project's `true` for that key alone.
+
+## Codex CLI defaults in v0.2
+
+The original CLI test relied on implicit defaults. After the manual
+[L0 change](../user-guide.md#codex-en-ubuntu), Codex CLI 0.177.3 in Ubuntu
+reported `workspace-write`, `on-request` and `user` through native
+`config/read` and a fresh ephemeral `thread/start` in this trusted checkout
+without policy flags. The interactive `/status` capture did not expose all
+three values. This checks session defaults only. It does not repeat the
+decline test or establish Desktop or mobile policy.
 
 ## Human decline procedure
 

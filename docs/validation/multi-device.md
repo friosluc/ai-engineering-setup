@@ -1,8 +1,8 @@
 # Codex access across devices
 
 Evidence from [issue #1](https://github.com/friosluc/ai-engineering-setu/issues/1)
-on 2026-12-12 local time in Ubuntu WSL2 at `4340e7b`. These checks preceded
-the L2 template. They cover native access to one local checkout.
+on 2026-12-12 local time in Ubuntu WSL2 at `4340e7b`. The issue checks preceded
+the L2 template. User reports below supplement those checks.
 
 ## Execution and instructions
 
@@ -23,13 +23,22 @@ the L2 template. They cover native access to one local checkout.
 [Matching environment and recalled context](https://github.com/friosluc/ai-engineering-setu/issues/1#issuecomment-7665331259)
 initially suggested continuity. The [follow-up investigation](https://github.com/friosluc/ai-engineering-setu/issues/1#issuecomment-7665398010)
 found two distinct threads visible in Desktop history for the same WSL
-project. Shared checkout access was confirmed. Same-thread handoff and
-CLI resumption were not demonstrated. An active lock can prevent resumption.
+project. The issue independently confirms shared checkout access.
+
+**User confirmation.** The user subsequently confirmed a successful
+Android-to-Desktop handoff in Codex. This is a separate report from the
+two-thread investigation. CLI resumption remains unverified and may
+encounter an active session lock.
+
+**Claude Remote Control.** The user also confirmed successful mobile use
+of Claude Code running in Ubuntu WSL2 through [Remote Control](https://code.claude.com/docs/en/remote-control).
+This was a user validation of the workflow. No independent Claude mobile
+approval or sandbox probes were recorded.
 
 [Desktop shell probes](https://github.com/friosluc/ai-engineering-setu/issues/1#issuecomment-7665505203)
 confirmed creation in the workspace and allowed temporary locations,
 denials in protected paths and blocked IPv4/IPv6 TCP socket creation.
-Desktop approval prompts were not exercised. Mobile reported policy
+Desktop approval prompts were not exercised. The Codex mobile check reported policy
 and kernel indicators only. Neither write/network denials nor approval
 handling were independently tested on mobile. Keep the [CLI evidence](native-security.md)
 separate. The [cloud assessment](https://github.com/friosluc/ai-engineering-setu/issues/1#issuecomment-7665554110)

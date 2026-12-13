@@ -283,8 +283,11 @@ D009 and D011 continue to govern personal instructions.
 **Alternatives considered** — Duplicate project rules or maintain a
 provider-specific compatibility file in every project.
 
-**Consequences** — No bridge is generated. Review legacy Claude rules
-and verify discovery before retiring any existing instructions.
+**Consequences** — No bridge is generated. Native Claude discovery requires
+2.1.277+ and can be suppressed by legacy Claude files. Review and migrate
+their rules with approval, then verify discovery. Separately, the user
+setting `allowUnsandboxedCommands: false` takes precedence over a project's
+`true` from 2.1.285. See [provider limits](validation/native-security.md#residual-risks).
 
 ### D014 — Adopt L2 progressively
 
@@ -324,7 +327,9 @@ additional workflow step as a release requirement.
 **Consequences** — Cloud execution, custom orchestration, synchronization
 between environments, further automation and mandatory task briefs are
 unplanned. D008 concerns an optional experiment and remains deferred.
-None of these items gates v0.2.
+None of these items gates v0.2. For this harness, scale future validation
+to the change and its risks. Prefer a concise issue comment with results,
+limits and links. Keep historical evidence intact.
 
 ## Deferred
 
