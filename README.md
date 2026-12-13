@@ -12,8 +12,12 @@ in Ubuntu under WSL2. Both skills passed functional tests
 enforcement and human-declined approvals in both CLIs, with documented
 residual risks. Phase 3 automation is accepted. The final 29 tests passed on
 both Python 3.13.18 and 3.14.4 in temporary Linux homes.
-**Release v0.1 remains pending clean WSL validation** and a repeat of the
-native checks.
+
+**MVH v0.1 passed [clean WSL validation](docs/validation/clean-wsl.md)**
+on 2026-12-13 UTC at `c411d3a6e68c3c415566e51105bbea6f420eee3c`.
+Both CLIs demonstrated sandbox enforcement and human-declined operations.
+See the [evidence limits](docs/validation/clean-wsl.md#remaining-limitations)
+before applying these results to another environment.
 See the [decision log](docs/decisions.md).
 
 ## Scope
@@ -132,7 +136,7 @@ Phases 1–3 define the v0.1 release criteria.
 | --- | --- | --- |
 | 1. WSL integration (complete) | A canonical source and a documented native delivery method for each CLI (D009) | After one source edit and the documented deployment steps, fresh sessions in both CLIs reflect the change without manual prompt insertion. A project-specific convention works within its scope. |
 | 2. Skills and safeguards (complete) | Both skills and a record of native control checks (D010) | In each CLI, `tutor` explains a sample problem and `record-decision` drafts an ADR from supplied facts. An allowed action succeeds, a prohibited write is blocked, and declining approval leaves the target unchanged. Existing protections remain intact. |
-| 3. WSL release (clean validation pending) | Versioned v0.1 contents and installation and recovery instructions | Review the versioned files for credentials and private data. Repeat installation from the same revision in a clean WSL environment, rerun phases 1–2, and verify recovery without losing prior settings. |
+| 3. WSL release (clean validation passed) | Versioned v0.1 contents and installation and recovery instructions | Review the versioned files for credentials and private data. Repeat installation from the same revision in a clean WSL environment, rerun phases 1–2, and verify recovery without losing prior settings. |
 | 4. Agent behavior | A short assessment of manual task briefs (D008) | Record whether the brief helped on one engineering task and one standalone question in both CLIs. Decide whether to keep, revise, or drop it. |
 | 5. Windows Desktop | A separate Codex Desktop integration assessment | Document the observed configuration source, accessible test files, session continuity with WSL, and approval behavior. Mark unsupported or unverified capabilities explicitly. |
 | 6. Mobile | A separate mobile access assessment | Trace a harmless task to its execution environment. Check configuration, file visibility, session continuity, and approval boundaries independently before relying on mobile access. |

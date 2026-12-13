@@ -200,6 +200,11 @@ start without a working sandbox and ignores requests to run Bash outside it.
 Residual risks are listed in the
 [validation record](validation/native-security.md#residual-risks).
 
+The [clean WSL repeat](validation/clean-wsl.md) on 2026-12-13 UTC
+confirmed sandbox denials and human declines in both CLIs. Claude's allowed
+write used the session scratchpad. The repeat checked `failIfUnavailable`
+in settings only. The startup result above belongs to the earlier environment.
+
 ### D011 — Automate deployment with local recovery
 
 **Date** 2026-12-12
@@ -238,8 +243,11 @@ may restore a weaker pre-transaction state and emits a warning.
 
 **Validation** — Independent follow-up review approved the architecture.
 [Disposable home results](validation/installation-recovery.md) cover deployment,
-rollback guards and interrupted recovery on Python 3.13 and 3.14. Release
-v0.1 remains pending clean WSL validation.
+rollback guards and interrupted recovery on Python 3.13 and 3.14.
+[Clean WSL validation](validation/clean-wsl.md) passed for MVH v0.1 at
+`c411d3a6e68c3c415566e51105bbea6f420eee3c` on 2026-12-13 UTC.
+Recovery trials used disposable homes. The
+[remaining limitations](validation/clean-wsl.md#remaining-limitations) apply.
 
 ## Deferred
 

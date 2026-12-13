@@ -257,10 +257,17 @@ and byte-for-byte preservation of the pending manifest when `install --replace`
 is attempted before Claude settings have been written. Ordinary rollback
 then restored the earlier instructions and left the absent settings absent.
 
-These were simulated clean homes. A clean WSL distribution remains untested.
-For release, review the versioned contents, repeat from the same revision
-in a separately authorized clean Ubuntu WSL environment, record versions,
-run the trial and recovery steps, then repeat the [instruction](l1-instructions.md),
-[tutor](tutor.md), [decision skill](record-decision.md) and
-[native control](native-security.md) checks in fresh sessions. Record actual
-denials and human approval outcomes separately from hash comparisons.
+### Clean WSL validation completed
+
+[MVH v0.1 passed](clean-wsl.md) on 2026-12-13 UTC at
+`c411d3a6e68c3c415566e51105bbea6f420eee3c`. Installation and repeat
+runs succeeded on the dedicated profile. Two disposable homes covered
+updates and recovery. Interruption tests used fault injection.
+
+A later `theme` addition on the dedicated profile left D010 compliant.
+Status still matched, but ordinary rollback preview exited 2 because it
+checks the entire settings file. To retain that edit, preview rollback with
+`--keep-settings` as described above. Only the preview ran on that profile.
+
+See the [remaining limitations](clean-wsl.md#remaining-limitations) for
+the scope of the native checks, fresh-session evidence and untested cases.
