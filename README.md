@@ -4,10 +4,14 @@ This repository is the authoritative source for the L1 Personal Harness.
 Claude Code and Codex are the initial providers. The architecture allows others. The goal is to carry engineering practices across tools
 and projects while letting each tool handle execution through its native features.
 
-**Phase 1 complete.** Codex CLI and Claude Code passed the
+**Phases 1 and 2 complete.** Codex CLI and Claude Code passed the
 [shared instruction smoke tests](docs/validation/l1-instructions.md)
-in Ubuntu under WSL2. Skills, security checks, and reproducible installation
-and recovery remain open for v0.1. See the [decision log](docs/decisions.md).
+in Ubuntu under WSL2. Both skills passed functional tests
+([tutor](docs/validation/tutor.md), [record-decision](docs/validation/record-decision.md)).
+[Native security checks](docs/validation/native-security.md) confirmed sandbox
+enforcement and human-declined approvals in both CLIs, with documented
+residual risks. Reproducible installation and recovery remain open for v0.1.
+See the [decision log](docs/decisions.md).
 
 ## Scope
 
@@ -70,7 +74,7 @@ resolution require separate verification.
 `~/.codex/AGENTS.md` and `~/.claude/CLAUDE.md`, then verify all three
 SHA-256 digests. There is no automated installer.
 
-Declarative instructions cannot enforce access restrictions. D010 proposes
+Declarative instructions cannot enforce access restrictions. D010 requires
 using each provider's native permissions, sandbox, and approval controls.
 Treat a restriction as unverified until observed in the relevant environment.
 Preserve existing protections throughout integration.
@@ -96,7 +100,7 @@ Phases 1–3 define the v0.1 release criteria.
 | Phase | Deliverable | Acceptance criteria |
 | --- | --- | --- |
 | 1. WSL integration (complete) | A canonical source and a documented native delivery method for each CLI (D009) | After one source edit and the documented deployment steps, fresh sessions in both CLIs reflect the change without manual prompt insertion. A project-specific convention works within its scope. |
-| 2. Skills and safeguards | Both skills and a record of native control checks (D010) | In each CLI, `tutor` explains a sample problem and `record-decision` drafts an ADR from supplied facts. An allowed action succeeds, a prohibited write is blocked, and declining approval leaves the target unchanged. Existing protections remain intact. |
+| 2. Skills and safeguards (complete) | Both skills and a record of native control checks (D010) | In each CLI, `tutor` explains a sample problem and `record-decision` drafts an ADR from supplied facts. An allowed action succeeds, a prohibited write is blocked, and declining approval leaves the target unchanged. Existing protections remain intact. |
 | 3. WSL release | Versioned v0.1 contents and installation and recovery instructions | Review the versioned files for credentials and private data. Repeat installation from the same revision in a clean WSL environment, rerun phases 1–2, and verify recovery without losing prior settings. |
 | 4. Agent behavior | A short assessment of manual task briefs (D008) | Record whether the brief helped on one engineering task and one standalone question in both CLIs. Decide whether to keep, revise, or drop it. |
 | 5. Windows Desktop | A separate Codex Desktop integration assessment | Document the observed configuration source, accessible test files, session continuity with WSL, and approval behavior. Mark unsupported or unverified capabilities explicitly. |

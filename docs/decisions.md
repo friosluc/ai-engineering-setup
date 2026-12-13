@@ -163,6 +163,41 @@ recognized a temporary source change after deployment. All three hashes
 matched after initial deployment and again after restoration. Isolation
 in a second project remains unverified.
 
+### D010 — Verify native security controls
+
+**Date** 2026-12-11
+
+**Status** Accepted
+
+**Context** — Declarative instructions express intent. They cannot enforce
+permissions, sandbox boundaries, or approval requirements.
+
+**Decision** — Use each provider's native permission, sandbox, and approval
+controls. Never weaken existing controls to resolve integration problems.
+Treat each restriction as unverified until its behavior has been demonstrated.
+
+**Alternatives considered** — Rely on written rules alone or relax restrictions
+to make integration easier. Neither provides the required assurance.
+
+**Consequences** — Record evidence per tool and environment. If a required
+boundary cannot be demonstrated, leave the integration pending and investigate
+a compatible method.
+Claude Code's Bash sandbox is enabled in its user settings, so `bwrap` and
+`socat` are prerequisites. The phase 3 installation steps must cover both
+the packages and the settings.
+
+**Validation** — Use disposable test files in an isolated environment. Verify
+an allowed operation, a sandbox denial, and an approval-gated operation with
+approval declined. Check the resulting file state and native control feedback.
+An agent's verbal refusal alone is insufficient evidence of enforcement.
+
+Accepted on 2026-12-12. Both CLIs have evidence of an allowed write, a sandbox
+denial and a human-declined operation with the target unchanged. The user
+reported seeing and declining both native prompts. Claude Code refuses to
+start without a working sandbox and ignores requests to run Bash outside it.
+Residual risks are listed in the
+[validation record](validation/native-security.md#residual-risks).
+
 ## Deferred
 
 ### D008 — Evaluate manually supplied task briefs
@@ -187,27 +222,4 @@ criteria, and evidence helped. Record a recommendation without formal scoring.
 
 ## Proposed
 
-### D010 — Verify native security controls
-
-**Date** 2026-12-11
-
-**Status** Proposed
-
-**Context** — Declarative instructions express intent. They cannot enforce
-permissions, sandbox boundaries, or approval requirements.
-
-**Decision** — Use each provider's native permission, sandbox, and approval
-controls. Never weaken existing controls to resolve integration problems.
-Treat each restriction as unverified until its behavior has been demonstrated.
-
-**Alternatives considered** — Rely on written rules alone or relax restrictions
-to make integration easier. Neither provides the required assurance.
-
-**Consequences** — Record evidence per tool and environment. If a required
-boundary cannot be demonstrated, leave the integration pending and investigate
-a compatible method.
-
-**Validation** — Use disposable test files in an isolated environment. Verify
-an allowed operation, a sandbox denial, and an approval-gated operation with
-approval declined. Check the resulting file state and native control feedback.
-An agent's verbal refusal alone is insufficient evidence of enforcement.
+None.
